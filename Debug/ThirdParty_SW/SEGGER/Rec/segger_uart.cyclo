@@ -1,0 +1,10 @@
+../Drivers/CMSIS/Include/core_cm4.h:1684:22:__NVIC_EnableIRQ	2
+../Drivers/CMSIS/Include/core_cm4.h:1814:22:__NVIC_SetPriority	2
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:108:13:_StartSysView	2
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:117:13:_cbOnUARTRx	2
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:128:12:_cbOnUARTTx	3
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:145:6:SEGGER_UART_init	1
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:155:6:HIF_UART_WaitForTxEnd	3
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:176:6:USART2_IRQHandler	7
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:220:6:HIF_UART_EnableTXEInterrupt	1
+../ThirdParty_SW/SEGGER/Rec/segger_uart.c:230:6:HIF_UART_Init	3
