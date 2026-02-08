@@ -21,9 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include <stdio.h>
-#include "FreeRTOS.h"
-#include "task.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,19 +43,42 @@
 
 /* USER CODE BEGIN PV */
 #define DWT_CTRL	(*(volatile uint32_t*)0xE0001000)
+
+EventGroupHandle_t x_event_group_handle;
+
+EventGroupHandle_t xBarrierEventGroup;
+
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
-void task1_handler(void* parameters);
-void task2_handler(void* parameters);
+
+#if EVENT_GROUP_SYNC
+void Task1(void *pvParameters);
+void Task2(void *pvParameters);
+void Task3(void *pvParameters);
+#endif
+
+#if EVENT_GROUP_TEST == 1
+void vperiodic_task(void* prmtr);
+void event_bit_setting_task(void* prmtr);
+void event_bit_reader(void*  prmtr);
+#endif
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+SemaphoreHandle_t xMutex;
+QueueHandle_t xGatekeeperQueue;
+volatile uint32_t g_sharedCounter = 10;
 
+typedef enum
+{
+    INC_REQUEST
+} GatekeeperCmd_t;
 /* USER CODE END 0 */
 
 /**
@@ -68,8 +89,8 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-	TaskHandle_t task1_handle;
-	TaskHandle_t task2_handle;
+
+
 	BaseType_t status;
   /* USER CODE END 1 */
 
@@ -101,14 +122,28 @@ int main(void)
 
   SEGGER_SYSVIEW_Conf();
 
-  //SEGGER_SYSVIEW_Start();
+  SEGGER_SYSVIEW_Start();
 
-  status = xTaskCreate(task1_handler,"Task_1",200,"Hello World From Task 1",2,&task1_handle);
+
+#if EVENT_GROUP_TEST == 1
+  x_event_group_handle = xEventGroupCreate();
+  status = xTaskCreate(vperiodic_task,"Periodic_task",200,NULL,3,NULL);
   configASSERT(status == pdPASS);
-
-  status = xTaskCreate(task2_handler,"Task_2",200,"Hello World From Task 2",2,&task2_handle);
+  status = xTaskCreate(event_bit_setting_task,"event_bit_setting_task",200,NULL,1,NULL);
   configASSERT(status == pdPASS);
+  status = xTaskCreate(event_bit_reader,"event_bit_reading_task",200,NULL,2,NULL);
+  configASSERT(status == pdPASS);
+#endif
 
+#if EVENT_GROUP_SYNC
+  xBarrierEventGroup = xEventGroupCreate();
+  status = xTaskCreate(Task1, "Task1", 200, NULL, 2, NULL);
+  configASSERT(status == pdPASS);
+  status = xTaskCreate(Task2, "Task2", 200, NULL, 2, NULL);
+  configASSERT(status == pdPASS);
+  status = xTaskCreate(Task3, "Task3", 200, NULL, 2, NULL);
+  configASSERT(status == pdPASS);
+#endif
   vTaskStartScheduler();
   /* USER CODE END 2 */
 
@@ -211,28 +246,151 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(LD2_GPIO_Port, &GPIO_InitStruct);
 
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 6, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
+
 /* USER CODE BEGIN MX_GPIO_Init_2 */
 /* USER CODE END MX_GPIO_Init_2 */
 }
 
 /* USER CODE BEGIN 4 */
-void task1_handler(void* parameters)
+
+#if EVENT_GROUP_TEST == 1
+void vperiodic_task(void* prmtr)
 {
-	char msg[100];
 	while(1)
 	{
-		printf("%s \n",(char*)parameters);
+		//SEGGER_SYSVIEW_PrintfTarget("periodic task: Before interrupt generated \n");
+		NVIC_SetPendingIRQ(EXTI15_10_IRQn);
+		//SEGGER_SYSVIEW_PrintfTarget("periodic task: after interrupt generated \n");
+		 vTaskDelay( pdMS_TO_TICKS(500));
 	}
 }
 
-void task2_handler(void* parameters)
+void event_bit_setting_task(void* prmtr)
 {
-	char msg[100];
 	while(1)
 	{
-		printf("%s \n",(char*)parameters);
+		vTaskDelay(pdMS_TO_TICKS(200));
+
+		SEGGER_SYSVIEW_PrintfTarget("Bit setting task -\t about to set bit 0.\r\n");
+		xEventGroupSetBits(x_event_group_handle,
+						   FIRST_TASK_BIT
+						   );
+
+		vTaskDelay(pdMS_TO_TICKS(200));
+
+		SEGGER_SYSVIEW_PrintfTarget("Bit setting task -\t about to set bit 1.\r\n");
+		xEventGroupSetBits(x_event_group_handle,
+						   SECOND_TASK_BIT
+						  );
+
+
+
 	}
 }
+
+void event_bit_reader(void*  prmtr)
+{
+	EventBits_t  event_group_value;
+	EventBits_t bits_to_wait_for = FIRST_TASK_BIT | SECOND_TASK_BIT | ISR_BIT;
+	while(1)
+	{
+		vTaskDelay(pdMS_TO_TICKS(200));
+
+		event_group_value = xEventGroupWaitBits(x_event_group_handle,
+												bits_to_wait_for,
+												pdTRUE,
+												pdTRUE,
+												portMAX_DELAY
+		);
+
+		if( ( event_group_value & FIRST_TASK_BIT ) != 0 )
+		{
+			SEGGER_SYSVIEW_PrintfTarget( "Bit reading task -\t Event bit 0 was set\r\n" );
+		}
+		if( ( event_group_value & SECOND_TASK_BIT ) != 0 )
+		{
+			SEGGER_SYSVIEW_PrintfTarget( "Bit reading task -\t Event bit 1 was set\r\n" );
+		}
+		if( ( event_group_value & ISR_BIT ) != 0 )
+		{
+			SEGGER_SYSVIEW_PrintfTarget( "Bit reading task -\t Event bit 2 was set\r\n" );
+		}
+	}
+}
+
+#endif
+void deffered_function(void *pvParameter1, uint32_t ulParameter2)
+{
+	SEGGER_SYSVIEW_PrintfTarget("Bit setting task -\t about to set bit 2.\r\n");
+}
+
+#if EVENT_GROUP_SYNC
+void Task1(void *pvParameters)
+{
+    while (1)
+    {
+        vTaskDelay(pdMS_TO_TICKS(500)); // simulate work
+
+        SEGGER_SYSVIEW_PrintfTarget("Task1 reached barrier \n");
+
+        xEventGroupSync(
+            xBarrierEventGroup,
+            TASK1_BIT,        // bit to set
+            ALL_TASK_BITS,    // wait for all
+            portMAX_DELAY
+        );
+
+        SEGGER_SYSVIEW_PrintfTarget("Task1 passed barrier \n");
+
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+}
+
+void Task2(void *pvParameters)
+{
+    while (1)
+    {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+
+        SEGGER_SYSVIEW_PrintfTarget("Task2 reached barrier \n");
+
+        xEventGroupSync(
+            xBarrierEventGroup,
+            TASK2_BIT,
+            ALL_TASK_BITS,
+            portMAX_DELAY
+        );
+
+        SEGGER_SYSVIEW_PrintfTarget("Task2 passed barrier \n");
+
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+}
+
+void Task3(void *pvParameters)
+{
+    while (1)
+    {
+        vTaskDelay(pdMS_TO_TICKS(1500));
+
+        SEGGER_SYSVIEW_PrintfTarget("Task3 reached barrier \n");
+
+        xEventGroupSync(
+            xBarrierEventGroup,
+            TASK3_BIT,
+            ALL_TASK_BITS,
+            portMAX_DELAY
+        );
+
+        SEGGER_SYSVIEW_PrintfTarget("Task3 passed barrier \n");
+
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+}
+#endif
 /* USER CODE END 4 */
 
 /**

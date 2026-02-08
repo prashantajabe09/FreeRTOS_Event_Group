@@ -16,7 +16,7 @@
 ../ThirdParty_SW/FreeRTOS/tasks.c:3283:23:prvTaskIsTaskSuspended	32	static,ignoring_inline_asm
 ../ThirdParty_SW/FreeRTOS/tasks.c:3353:10:vTaskResume	32	static,ignoring_inline_asm
 ../ThirdParty_SW/FreeRTOS/tasks.c:3414:16:xTaskResumeFromISR	48	static,ignoring_inline_asm
-../ThirdParty_SW/FreeRTOS/tasks.c:3511:19:prvCreateIdleTasks	72	static
+../ThirdParty_SW/FreeRTOS/tasks.c:3511:19:prvCreateIdleTasks	152	static
 ../ThirdParty_SW/FreeRTOS/tasks.c:3665:6:vTaskStartScheduler	24	static,ignoring_inline_asm
 ../ThirdParty_SW/FreeRTOS/tasks.c:3768:6:vTaskEndScheduler	16	static,ignoring_inline_asm
 ../ThirdParty_SW/FreeRTOS/tasks.c:3811:6:vTaskSuspendAll	8	static,ignoring_inline_asm

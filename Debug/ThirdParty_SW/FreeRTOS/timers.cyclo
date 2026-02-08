@@ -19,10 +19,12 @@
 ../ThirdParty_SW/FreeRTOS/timers.c:844:23:prvGetNextExpireTime	3
 ../ThirdParty_SW/FreeRTOS/timers.c:871:23:prvSampleTimeNow	2
 ../ThirdParty_SW/FreeRTOS/timers.c:894:23:prvInsertTimerInActiveList	5
-../ThirdParty_SW/FreeRTOS/timers.c:938:17:prvProcessReceivedCommands	12
+../ThirdParty_SW/FreeRTOS/timers.c:938:17:prvProcessReceivedCommands	14
 ../ThirdParty_SW/FreeRTOS/timers.c:1086:17:prvSwitchTimerLists	2
 ../ThirdParty_SW/FreeRTOS/timers.c:1111:17:prvCheckForValidListAndQueue	2
 ../ThirdParty_SW/FreeRTOS/timers.c:1162:16:xTimerIsTimerActive	3
 ../ThirdParty_SW/FreeRTOS/timers.c:1191:12:pvTimerGetTimerID	2
 ../ThirdParty_SW/FreeRTOS/timers.c:1212:10:vTimerSetTimerID	2
+../ThirdParty_SW/FreeRTOS/timers.c:1233:20:xTimerPendFunctionCallFromISR	1
+../ThirdParty_SW/FreeRTOS/timers.c:1263:20:xTimerPendFunctionCall	2
 ../ThirdParty_SW/FreeRTOS/timers.c:1330:10:vTimerResetState	1

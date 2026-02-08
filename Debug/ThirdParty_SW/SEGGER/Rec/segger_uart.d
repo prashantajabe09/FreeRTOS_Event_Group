@@ -1,12 +1,12 @@
 ThirdParty_SW/SEGGER/Rec/segger_uart.o: \
  ../ThirdParty_SW/SEGGER/Rec/segger_uart.c \
- C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW.h \
- C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER.h \
- C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/Config/Global.h \
- C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h \
- C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/Config/SEGGER_SYSVIEW_Conf.h \
- C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/Config/SEGGER_RTT_Conf.h \
- C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER_RTT.h \
+ C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW.h \
+ C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER.h \
+ C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/Config/Global.h \
+ C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h \
+ C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/Config/SEGGER_SYSVIEW_Conf.h \
+ C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/Config/SEGGER_RTT_Conf.h \
+ C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER_RTT.h \
  ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h \
  ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h \
  ../Drivers/CMSIS/Include/core_cm4.h \
@@ -34,13 +34,13 @@ ThirdParty_SW/SEGGER/Rec/segger_uart.o: \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h
-C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW.h:
-C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER.h:
-C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/Config/Global.h:
-C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h:
-C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/Config/SEGGER_SYSVIEW_Conf.h:
-C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/Config/SEGGER_RTT_Conf.h:
-C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_FreeRTOS_Integration/ThirdParty_SW/SEGGER/SEGGER/SEGGER_RTT.h:
+C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW.h:
+C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER.h:
+C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/Config/Global.h:
+C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER_SYSVIEW_ConfDefaults.h:
+C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/Config/SEGGER_SYSVIEW_Conf.h:
+C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/Config/SEGGER_RTT_Conf.h:
+C:/Users/Propix/STM32CubeIDE/FreeRTOS_Workspace/001_Event_Group/ThirdParty_SW/SEGGER/SEGGER/SEGGER_RTT.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h:
 ../Drivers/CMSIS/Include/core_cm4.h:

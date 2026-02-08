@@ -25,4 +25,6 @@
 ../ThirdParty_SW/FreeRTOS/timers.c:1162:16:xTimerIsTimerActive	32	static,ignoring_inline_asm
 ../ThirdParty_SW/FreeRTOS/timers.c:1191:12:pvTimerGetTimerID	32	static,ignoring_inline_asm
 ../ThirdParty_SW/FreeRTOS/timers.c:1212:10:vTimerSetTimerID	24	static,ignoring_inline_asm
+../ThirdParty_SW/FreeRTOS/timers.c:1233:20:xTimerPendFunctionCallFromISR	56	static
+../ThirdParty_SW/FreeRTOS/timers.c:1263:20:xTimerPendFunctionCall	64	static,ignoring_inline_asm
 ../ThirdParty_SW/FreeRTOS/timers.c:1330:10:vTimerResetState	4	static
